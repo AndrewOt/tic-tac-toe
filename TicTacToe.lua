@@ -7,7 +7,8 @@ local currentPlayer = 1; -- can be 1 or 2
 -- This is the "game loop." It goes until we will it to stop by setting
 -- continue to "false".
 while continue do
-    print(renderer.showCurrentBoard(engine.board))
+    -- pass the engine module (which now exposes a1..c3) instead of engine.board
+    print(renderer.showCurrentBoard(engine))
     print("P" .. currentPlayer .. " move: ")
 
     -- read the input the player gives, should be a valid coordinate

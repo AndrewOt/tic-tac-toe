@@ -1,10 +1,11 @@
 local renderer = {}
 
-local function interpolate(s, board)
-    return (s:gsub('($%b{})', function(w) return board[w:sub(3, -2)] or w end))
+local function interpolate(s, source)
+    -- `source` can be the old `board` table or the `engine` module which exposes a1..c3
+    return (s:gsub('($%b{})', function(w) return source[w:sub(3, -2)] or w end))
 end
 
-function renderer.showCurrentBoard(board)
+function renderer.showCurrentBoard(source)
     local boardString = [[
    |  1  |  2  |  3  |
 ----------------------
@@ -13,7 +14,7 @@ b  |  ${b1}  |  ${b2}  |  ${b3}  |
 c  |  ${c1}  |  ${c2}  |  ${c3}  |
 ]]
 
-    return interpolate(boardString, board)
+    return interpolate(boardString, source)
 end
 
 return renderer
